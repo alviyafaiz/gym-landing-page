@@ -1,0 +1,11 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		}
+	],
+	"settings": {
+		"typescript.tsdk": "/Users/alviyafaiz/Desktop/Azmarq/aoc-angular-v15/node_modules/typescript/lib",
+		"js/ts.tsdk.path": "/Users/alviyafaiz/Desktop/Azmarq/aoc-angular-v15/node_modules/typescript/lib"
+	}
+}

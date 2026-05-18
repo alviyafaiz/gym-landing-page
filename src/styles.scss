@@ -1,1 +1,73 @@
-/* You can add global styles to this file, and also import other style files */
+/* 1. Import Premium Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Outfit:wght@300;900&display=swap');
+
+/* 2. Zero-Out the Browser (The 'Anti-Shit' Reset) */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #000 !important;
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+}
+
+/* 3. The Rigid Container */
+.elite-canvas {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+.text-neon { color: #bef264; }
+
+/* Reset baseline boundaries to prevent rubber-banding on iOS */
+// html, body {
+//   margin: 0;
+//   padding: 0;
+//   width: 100%;
+//   height: 100%;
+//   overflow-x: hidden;
+//   background-color: #040407;
+//   -webkit-font-smoothing: antialiased;
+// }
+
+/* Fixed global WebGL background layer */
+.global-three-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  /* Use dynamic viewport units to ignore mobile URL bar jumps */
+  height: 100svh; 
+  z-index: 1;
+  pointer-events: none; /* Let touch inputs pass straight down to the HTML text */
+}
+
+/* The actual scrollable text application container layer */
+.app-wrapper {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Mobile-first section defaults */
+.section {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  padding: 60px 20px;
+  box-sizing: border-box;
+  background: transparent !important; /* Lets Three.js show through from behind */
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: 120px 40px;
+  }
+}

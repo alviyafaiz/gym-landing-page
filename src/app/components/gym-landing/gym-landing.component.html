@@ -1,0 +1,268 @@
+<div class="app-wrapper">
+  
+  <!-- Fixed Navbar Header -->
+  <header class="navbar">
+    <div class="logo">CULT<span>.CLONE</span></div>
+    <nav>
+      <a href="#formats">Passes</a>
+      <a href="#studios">Studios</a>
+      <a href="#services">Services</a>
+      <a href="#store">Store</a>
+      <a href="#trainers">Trainers</a>
+    </nav>
+    <div class="navbar-actions">
+      <button class="cart-trigger" (click)="toggleCart(true)">
+        Bag <span>({{ totalCartCount }})</span>
+      </button>
+      <button class="cta-btn">Buy Pack</button>
+    </div>
+  </header>
+
+  <!-- Canvas Backdrop Viewport Layer -->
+  <div #canvasContainer class="global-three-canvas"></div>
+
+  <!-- Section 1: Hero Canvas Base Runway -->
+  <section class="hero">
+    <div class="hero-sticky-container">
+      <div class="hero-animated-content">
+        <h1>Make Fitness<span>An Everyday Habit.</span></h1>
+        <p>India's largest network of premium fitness centers, personal coaching, and group dynamic sessions.</p>
+        <button class="hero-btn">Explore Cult Passes</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Cult Passes Grid -->
+  <section id="formats" class="section section-formats">
+    <h2>Choose Your Format</h2>
+    <div class="sub">Dynamic, energy-filled classes led by expert trainers.</div>
+    <div class="grid-container">
+      <div class="pass-card" *ngFor="let f of formats" [style.borderTopColor]="f.color">
+        <h3>{{ f.title }}</h3>
+        <p>{{ f.sub }}</p>
+        <ul class="perks-list">
+          <li *ngFor="let perk of f.perks">{{ perk }}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Horizontal Pinned Studio Showcase -->
+  <div id="studios" class="showcase-pin-wrapper">
+    <div class="horizontal-track">
+      <div class="horizontal-panel intro-panel">
+        <div class="panel-content">
+          <h2>Cult Elite Spaces</h2>
+          <p>Keep scrolling down to pan horizontally across our premier high-performance design centers.</p>
+          <div class="scroll-indicator">Shift Drift →</div>
+        </div>
+      </div>
+      <div class="horizontal-panel space-1">
+        <div class="panel-overlay"></div>
+        <div class="panel-info"><span>01 / Matrix Zone</span><h3>The Boxing Ring Arena</h3></div>
+      </div>
+      <div class="horizontal-panel space-2">
+        <div class="panel-overlay"></div>
+        <div class="panel-info"><span>02 / Iron Core</span><h3>Olympic Barbell Platforms</h3></div>
+      </div>
+      <div class="horizontal-panel space-3">
+        <div class="panel-overlay"></div>
+        <div class="panel-info"><span>03 / Zen Deck</span><h3>Hydro Infrared Labs</h3></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 4: Ecosystem Capabilities Matrix -->
+  <section id="services" class="section section-services">
+    <div class="section-heading">
+      <h2>Ecosystem Capabilities</h2>
+      <div class="sub">Holistic physical transformation paths engineered to maximize baseline performance metrics.</div>
+    </div>
+    <div class="services-matrix-grid">
+      <div class="service-node-card" *ngFor="let s of services">
+        <div class="service-icon-bubble">{{ s.icon }}</div>
+        <h3>{{ s.name }}</h3>
+        <p>{{ s.description }}</p>
+        <div class="service-tag-row">
+          <span class="micro-badge" *ngFor="let tag of s.tags">{{ tag }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Dynamic Cult Apparel & Essentials Store -->
+  <section id="store" class="section section-store">
+    <div class="section-heading">
+      <h2>The Cult Store</h2>
+      <div class="sub">Equip your training metrics with premium lifestyle gear, wear, and sports nutrition supplements.</div>
+    </div>
+    <div class="store-filter-row">
+      <button [class.active]="selectedCategory === 'all'" (click)="setCategory('all')">All Gear</button>
+      <button [class.active]="selectedCategory === 'apparel'" (click)="setCategory('apparel')">Apparel</button>
+      <button [class.active]="selectedCategory === 'gear'" (click)="setCategory('gear')">Essentials</button>
+      <button [class.active]="selectedCategory === 'nutrition'" (click)="setCategory('nutrition')">Nutrition</button>
+    </div>
+    <div class="products-grid-wrapper">
+      <div class="product-card" *ngFor="let product of filteredProducts">
+        <div class="product-image-frame">
+          <span class="product-badge" *ngIf="product.badge">{{ product.badge }}</span>
+          <img [src]="product.img" [alt]="product.title">
+          <div class="quick-add-overlay">
+            <button (click)="addToCart(product)">Quick Add +</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <h3>{{ product.title }}</h3>
+          <div class="product-meta-footer">
+            <span class="price-lbl">₹{{ product.price | number }}</span>
+            <span class="category-tag">{{ product.category }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Master Trainers Showcase with 3D Pop Interactions -->
+  <section id="trainers" class="section section-trainers">
+    <div class="section-heading">
+      <h2>Cult Elite Masters</h2>
+      <div class="sub">Hover your cursor over each profile to trigger localized 3D WebGL projection depth movements.</div>
+    </div>
+    <div class="trainers-interactive-shelf">
+      <div #trainerCard 
+           class="trainer-anchor-card" 
+           *ngFor="let t of trainers" 
+           [attr.data-id]="t.id"
+           (mouseenter)="onTrainerHover(t.id, true)"
+           (mouseleave)="onTrainerHover(t.id, false)">
+        <div class="webgl-canvas-placeholder"></div>
+        <div class="trainer-card-content">
+          <span class="trainer-role-pill">{{ t.role }}</span>
+          <h3>{{ t.name }}</h3>
+          <p>{{ t.bio }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- --- SECTION 7: INTERACTIVE CULT LOCATOR HUB --- -->
+  <section id="locator" class="section section-locator">
+    <div class="section-heading">
+      <h2>Find Your Cult Arena</h2>
+      <div class="sub">Explore and locate our premium smart conditioning zones nearby.</div>
+    </div>
+
+    <div class="locator-dashboard-frame">
+      
+      <!-- Left Controls: Search Filters and Center Scroll Deck -->
+      <div class="locator-sidebar-panel">
+        <div class="search-sticky-header">
+          <div class="search-input-wrapper">
+            <span class="search-icon">🔍</span>
+            <input 
+              type="text" 
+              placeholder="Search by area, locality, or center name..." 
+              [value]="searchQuery"
+              (input)="onSearchInput($event)">
+          </div>
+          
+          <div class="city-filter-chips">
+            <button 
+              *ngFor="let city of citiesList" 
+              [class.active]="selectedCityFilter === city"
+              (click)="selectedCityFilter = city">
+              {{ city }}
+            </button>
+          </div>
+        </div>
+
+        <div class="centers-list-scroller">
+          <div 
+            class="center-location-card" 
+            *ngFor="let center of filteredCenters"
+            [class.selected-center]="activeCenterId === center.id"
+            (click)="selectCenter(center.id)">
+            <div class="card-title-row">
+              <h3>{{ center.name }}</h3>
+              <span class="distance-pill">{{ center.locality }}</span>
+            </div>
+            <p class="truncated-address">{{ center.address }}</p>
+            <div class="mini-meta-row">
+              <span>🕒 {{ center.timings }}</span>
+            </div>
+          </div>
+          
+          <div class="empty-centers-fallback" *ngIf="filteredCenters.length === 0">
+            <p>No premium centers found matching your query criteria.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel: Smart Location Tracking Map UI Overlay -->
+      <div class="locator-map-display-panel">
+        <!-- Abstract Matrix UI Map Backdrop Vector Graph -->
+        <div class="abstract-grid-map-bg">
+            <img src="assets/map-dark-theme.png" 
+                    alt="Gym Locator Network Map" 
+                    class="map-graphic-texture"
+                    />
+          <div class="matrix-sonar-ping" [style.top.%]="45" [style.left.%]="50">
+            <div class="core-dot"></div>
+            <div class="pulse-ring-wave"></div>
+          </div>
+        </div>
+
+        <!-- Float Overlay Card presenting extended information for the chosen location -->
+        <div class="map-data-highlight-box" *ngIf="cultCenters[activeCenterId - 1]">
+          <ng-container *with="cultCenters[activeCenterId - 1] as currentCenter">
+            <span class="status-indicator-pill">● Centre Operational</span>
+            <h2>{{ currentCenter.name }}</h2>
+            <p class="full-address-txt">{{ currentCenter.address }}</p>
+            
+            <div class="contact-details-grid">
+              <div><strong>Infoline:</strong> {{ currentCenter.phone }}</div>
+              <div><strong>Timings:</strong> {{ currentCenter.timings }}</div>
+            </div>
+
+            <div class="amenities-tag-rack">
+              <span class="amenity-token" *ngFor="let feat of currentCenter.features">✦ {{ feat }}</span>
+            </div>
+
+            <div class="action-button-group">
+              <button class="primary-directions-btn">Get Directions App →</button>
+              <button class="secondary-book-btn">Book Free Trial Session</button>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Cart Drawer Overlay Subsystem -->
+  <div class="cart-drawer-overlay" (click)="toggleCart(false)"></div>
+  <div class="cart-drawer-container">
+    <div class="cart-drawer-header">
+      <h3>Your Bag ({{ totalCartCount }})</h3>
+      <button class="close-drawer-btn" (click)="toggleCart(false)">✕ Close</button>
+    </div>
+    <div class="cart-empty-state" *ngIf="cart.length === 0">
+      <p>Your bag is currently empty.</p>
+    </div>
+    <div class="cart-items-scroller" *ngIf="cart.length > 0">
+      <div class="cart-line-item" *ngFor="let item of cart">
+        <img [src]="item.product.img" [alt]="item.product.title">
+        <div class="line-item-details">
+          <h4>{{ item.product.title }}</h4>
+          <div class="line-item-subtext">Size: <span>{{ item.selectedSize }}</span> | Qty: {{ item.quantity }}</div>
+          <div class="line-item-price">₹{{ (item.product.price * item.quantity) | number }}</div>
+        </div>
+        <button class="delete-item-btn" (click)="removeFromCart(item.product.id)">✕</button>
+      </div>
+    </div>
+    <div class="cart-drawer-footer" *ngIf="cart.length > 0">
+      <div class="subtotal-row"><span>Subtotal</span><span class="total-bold">₹{{ cartTotalPrice | number }}</span></div>
+      <button class="checkout-solid-btn">Secure Checkout</button>
+    </div>
+  </div>
+
+</div>
